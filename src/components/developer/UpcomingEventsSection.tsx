@@ -24,11 +24,7 @@ export interface UpcomingEventItem {
 
 const STORAGE_KEY = 'developer_upcoming_events_v1';
 
-const INITIAL_EVENTS: UpcomingEventItem[] = [
-  { id: 'ev1', time: '10:30 AM', title: 'Team Standup & Sprint Sync', type: 'Meeting', linkUrl: 'https://meet.google.com' },
-  { id: 'ev2', time: '02:00 PM', title: 'Code Review & PR Triage', type: 'Work', linkUrl: 'https://github.com' },
-  { id: 'ev3', time: '06:00 PM', title: 'System Architecture & Tech Study', type: 'Learning' }
-];
+const INITIAL_EVENTS: UpcomingEventItem[] = [];
 
 export const UpcomingEventsSection: React.FC = () => {
   const [events, setEvents] = useState<UpcomingEventItem[]>([]);
@@ -45,11 +41,12 @@ export const UpcomingEventsSection: React.FC = () => {
   useEffect(() => {
     const loadEvents = async () => {
       try {
-        const saved = await storageService.local.get<UpcomingEventItem[]>(STORAGE_KEY, INITIAL_EVENTS);
+        const saved = await storageService.local.get<UpcomingEventItem[]>(STORAGE_KEY, []);
+        const MOCK_EVENT_IDS = new Set(['ev1', 'ev2', 'ev3']);
         if (Array.isArray(saved)) {
-          setEvents(saved);
+          setEvents(saved.filter((ev) => !MOCK_EVENT_IDS.has(ev.id)));
         } else {
-          setEvents(INITIAL_EVENTS);
+          setEvents([]);
         }
       } catch (e) {
         console.error('Failed to load upcoming events:', e);

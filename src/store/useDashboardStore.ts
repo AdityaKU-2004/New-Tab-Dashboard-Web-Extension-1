@@ -116,6 +116,7 @@ interface DashboardStore {
 
   // Recent Tabs
   recentTabs: RecentTab[];
+  setRecentTabs: (tabs: RecentTab[]) => void;
   removeRecentTab: (id: string) => void;
   togglePinRecentTab: (id: string) => void;
 
@@ -305,7 +306,7 @@ export const useDashboardStore = create<DashboardStore>()(
         set({ bookmarks: newBookmarks }),
 
       // Todos State
-      todos: INITIAL_TODOS,
+      todos: [],
       todoFilter: 'all',
       addTodo: (text, dueDate) => {
         if (!text.trim()) return;
@@ -361,7 +362,8 @@ export const useDashboardStore = create<DashboardStore>()(
         }),
 
       // Recent Tabs State
-      recentTabs: INITIAL_RECENT_TABS,
+      recentTabs: [],
+      setRecentTabs: (tabs) => set({ recentTabs: tabs }),
       removeRecentTab: (id) =>
         set((state) => ({
           recentTabs: state.recentTabs.filter((t) => t.id !== id)
@@ -402,9 +404,9 @@ export const useDashboardStore = create<DashboardStore>()(
           customWallpaperUrl: cleanCustomWallpaperUrl,
           folders: state.folders || INITIAL_FOLDERS,
           bookmarks: state.bookmarks || INITIAL_BOOKMARKS,
-          todos: state.todos || INITIAL_TODOS,
+          todos: (state.todos || []).filter((t: any) => !['todo-1', 'todo-2', 'todo-3', 'todo-4'].includes(t.id)),
           favoriteQuoteIds: state.favoriteQuoteIds || [],
-          recentTabs: state.recentTabs || INITIAL_RECENT_TABS
+          recentTabs: (state.recentTabs || []).filter((t: any) => !['t1', 't2', 't3', 't4', 't5'].includes(t.id))
         };
       },
       merge: (persistedState: any, currentState) => {
@@ -418,9 +420,22 @@ export const useDashboardStore = create<DashboardStore>()(
           }
         };
 
+        const MOCK_TODO_IDS = new Set(['todo-1', 'todo-2', 'todo-3', 'todo-4']);
+        const MOCK_TAB_IDS = new Set(['t1', 't2', 't3', 't4', 't5']);
+
+        const mergedTodos = Array.isArray(persisted.todos)
+          ? persisted.todos.filter((t: any) => !MOCK_TODO_IDS.has(t.id))
+          : [];
+
+        const mergedTabs = Array.isArray(persisted.recentTabs)
+          ? persisted.recentTabs.filter((t: any) => !MOCK_TAB_IDS.has(t.id))
+          : [];
+
         const merged = {
           ...currentState,
           ...persisted,
+          todos: mergedTodos,
+          recentTabs: mergedTabs,
           settings: mergedSettings
         };
         if (!merged.folders || !Array.isArray(merged.folders)) {

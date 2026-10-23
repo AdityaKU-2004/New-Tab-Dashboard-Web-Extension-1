@@ -8,20 +8,7 @@ interface Note {
   updatedAt: number;
 }
 
-const INITIAL_NOTES: Note[] = [
-  {
-    id: 'note_1',
-    title: 'Developer Checklist',
-    content: '- Review PR #142 for performance updates\n- Set up staging environment variables\n- Deploy hotfix to production\n- Refactor state store for offline cache',
-    updatedAt: Date.now() - 3600000
-  },
-  {
-    id: 'note_2',
-    title: 'API Endpoints Scratchpad',
-    content: '// GraphQL / REST endpoints\nPOST /api/v1/user/settings\nGET /api/v1/dashboard/stats\n\nHeaders: Authorization: Bearer <token>',
-    updatedAt: Date.now() - 86400000
-  }
-];
+const INITIAL_NOTES: Note[] = [];
 
 export const DeveloperNotes: React.FC = () => {
   const [notes, setNotes] = useState<Note[]>(() => {

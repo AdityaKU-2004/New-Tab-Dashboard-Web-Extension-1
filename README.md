@@ -38,10 +38,10 @@
 - **HUD Diagnostics**: Engine N1/EGT gauges, G-meter, Mach readouts, weapon/system radar sweeps, and live FPS telemetry.
 - **Simulated & Interactive Mode**: Toggle between active telemetry simulations and interactive mouse/sensor control.
 
-### 2. 📬 Unread Gmail Synchronization
-- **Native Extension Identity**: Seamless 1-click Google authentication via `chrome.identity` with no popup redirection needed in unpacked extensions.
-- **Web OAuth & Token Support**: Direct bearer token input option for testing in sandboxed web preview environments.
-- **Inbox Zero Status**: Real-time unread badges, sender metadata, message snippet preview, relative timestamps, and 1-click deep links to Gmail.
+### 2. 🗂️ Live Open Tabs & Session Manager
+- **Real Browser Tabs Integration**: Queries live open browser tabs across windows via `chrome.tabs` and `browser.tabs`.
+- **1-Click Tab Actions**: Instantly switch to active tabs, pin/unpin tabs, or close background tabs to reclaim memory.
+- **Auto-Sync & Zero Mock Data**: Tabs update automatically when switching focus or opening/closing pages, with no mock placeholder tabs.
 
 ### 3. 💻 Developer & GitHub Suite
 - **Developer Theme**: High-contrast, clean GitHub Dark (`#0D1117`) theme built specifically for coding sessions.
@@ -137,21 +137,18 @@
 │
 ├── src/                             # React Dashboard application source
 │   ├── assets/                      # Bundled background wallpapers and graphics
-│   ├── components/                  # UI widgets (Cockpit, Gmail, GitHub, Tabs, etc.)
+│   ├── components/                  # UI widgets (Cockpit, GitHub, Tabs, Bookmarks, etc.)
 │   │   ├── avionics/                # HUD, PFD, and flight telemetry widgets
 │   │   ├── bookmarks/               # Smart bookmark manager
-│   │   ├── gmail/                   # Unread Gmail inbox widget
-│   │   ├── settings/                # Customization & OAuth settings drawer
-│   │   └── tabs/                    # Active tab switchboard
+│   │   ├── settings/                # Customization settings drawer
+│   │   └── recentTabs/              # Live active browser tabs switchboard
 │   ├── hooks/                       # Custom React hooks
 │   ├── services/                    # Service layer
 │   │   ├── browser/                 # Unified browser API abstraction
 │   │   ├── bookmarkService.ts       # Bookmarks controller
 │   │   ├── githubService.ts         # GitHub API client
-│   │   ├── gmailService.ts          # Gmail REST API client
-│   │   ├── googleAuthService.ts     # Chrome Identity & OAuth controller
 │   │   ├── storageService.ts        # Storage persistence controller
-│   │   └── tabService.ts            # Browser tabs controller
+│   │   └── tabService.ts            # Live browser tabs controller
 │   ├── store/                       # Zustand dashboard state stores
 │   ├── types/                       # TypeScript interfaces and types
 │   ├── App.tsx                      # Dashboard root layout component
@@ -253,61 +250,7 @@ This project strictly adheres to browser extension security standards:
 - **Minimal Permissions Principle**:
   - `storage`: For saving user settings, layout preferences, and custom widgets.
   - `bookmarks`: For reading and organizing bookmarks.
-  - `tabs`: For the active tab manager switchboard.
-  - `identity`: For native 1-click Google OAuth authentication in Chrome.
-
----
-
-## 🔑 Google & Extension Identity Configuration
-
-Gmail authentication is fully implemented for both **Google Chrome** and **Mozilla Firefox**, as well as local web preview.
-
-### Cross-Browser Authentication Architecture
-
-| Environment | Primary Auth Method | Fallback Flow | Requirements / Identifiers |
-|---|---|---|---|
-| **Chrome Extension** | `chrome.identity.getAuthToken` (Native 1-click) | `launchWebAuthFlow` | Stable RSA public key in `manifest.json` ensures consistent extension ID (`gioepkdaagkafdklkofeaplkebhmgnan`) |
-| **Firefox Add-on** | `browser.identity.launchWebAuthFlow` | Direct token entry / Demo | Gecko application ID `cyberpunk-newtab@pro-dashboard.net` and `identity` permission in manifest |
-| **Web Preview / Dev** | Google Identity Services / OAuth popup | Demo mode / Direct token | Allowed JavaScript origin or direct access token |
-
-### 1. In Google Chrome
-1. Open a new tab with the unpacked extension installed.
-2. On the **Unread Gmail** widget, click **Sign in with Google**.
-3. Chrome natively grants an OAuth access token using your signed-in profile through `chrome.identity`.
-
-### 2. In Mozilla Firefox
-1. Open a new tab with the temporary add-on loaded.
-2. Click **Sign in with Google** on the Unread Gmail widget.
-3. Firefox launches an interactive OAuth authentication dialog via `browser.identity.launchWebAuthFlow`.
-4. Upon sign-in approval, the authorization token is automatically captured and Gmail messages synchronize immediately.
-> *Note for Custom OAuth Client IDs*: If using your own Google Cloud Console client ID, copy the extension's redirect URI directly from **Settings → Google & Extension Identity** (or click the copy button on the widget) and add it to **Authorized Redirect URIs** in your Google Cloud Console.
-
-### 3. Instant Testing Options
-- **Demo Mode**: Click the **Demo Mode** button anytime on the widget or settings to test the dashboard with realistic simulated Gmail data without requiring any Google credentials.
-- **Direct Bearer Token**: Click **Direct OAuth Access Token Entry** and paste a token generated from [Google OAuth Playground](https://developers.google.com/oauthplayground) (select Gmail API v1 `https://www.googleapis.com/auth/gmail.readonly`).
-
-### 🛠️ Troubleshooting: "Access blocked: This app's request is invalid" (Error 400)
-
-If clicking **Sign in with Google** displays Google's error page stating **"Access blocked: This app's request is invalid"** (or under error details: `Error 400: redirect_uri_mismatch`), here is why and how to resolve it in under a minute:
-
-#### Why does Google display this?
-Google OAuth 2.0 strictly enforces security by refusing to authorize requests unless the exact `redirect_uri` sent by the extension matches an entry in **Authorized redirect URIs** in your Google Cloud project's OAuth 2.0 Client credentials.
-
-#### 1-Minute Resolution:
-1. **Copy your Extension Redirect URI**:
-   - On the **Unread Gmail** widget, click **Copy URI** (or open the setup accordion).
-   - Chrome URI: `https://gioepkdaagkafdklkofeaplkebhmgnan.chromiumapp.org/`
-   - Firefox URI: `https://cyberpunk-newtab.extensions.allizom.org/` (or your Firefox add-on URI).
-2. **Add to Google Cloud Console**:
-   - Visit [Google Cloud Console Credentials](https://console.cloud.google.com/apis/credentials).
-   - Under **OAuth 2.0 Client IDs**, select your Client ID (Application type: **Web application**).
-   - Under **Authorized redirect URIs**, click **Add URI** and paste the copied URI.
-   - Click **Save**.
-3. **Connect**:
-   - In the dashboard widget or **Settings → Google & Extension Identity**, paste your **Client ID** and click **Save**.
-   - Click **Sign in with Google** — authentication will now succeed immediately!
-
-*(Alternatively, click **Demo Mode** on the widget for instant zero-configuration testing with simulated Gmail data!)*
+  - `tabs`: For the active tab manager switchboard to query and manage open tabs.
 
 ---
 

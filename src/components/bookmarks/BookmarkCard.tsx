@@ -3,6 +3,7 @@ import { Bookmark } from '../../types';
 import { motion } from 'motion/react';
 import { Globe, Trash2, ExternalLink } from 'lucide-react';
 import { useDashboardStore } from '../../store/useDashboardStore';
+import { tabService } from '../../services/tabService';
 
 interface BookmarkCardProps {
   bookmark: Bookmark;
@@ -19,6 +20,14 @@ export const BookmarkCard: React.FC<BookmarkCardProps> = ({ bookmark }) => {
     } catch {
       return url;
     }
+  };
+
+  const handleBookmarkClick = () => {
+    tabService.recordVisitedTab({
+      title: bookmark.title,
+      url: bookmark.url,
+      favIconUrl: bookmark.icon
+    });
   };
 
   return (
@@ -42,6 +51,7 @@ export const BookmarkCard: React.FC<BookmarkCardProps> = ({ bookmark }) => {
 
       <a
         href={bookmark.url}
+        onClick={handleBookmarkClick}
         target="_self"
         rel="noopener noreferrer"
         className="flex flex-col items-center justify-center w-full h-full gap-2 text-decoration-none"

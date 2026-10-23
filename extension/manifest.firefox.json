@@ -15,8 +15,7 @@
   "permissions": [
     "storage",
     "bookmarks",
-    "tabs",
-    "identity"
+    "tabs"
   ],
   "background": {
     "scripts": ["service-worker.js"]

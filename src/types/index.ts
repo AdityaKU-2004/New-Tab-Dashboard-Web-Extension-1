@@ -73,6 +73,8 @@ export interface RecentTab {
   favIconUrl?: string;
   lastAccessed: number; // timestamp
   pinned?: boolean;
+  tabId?: number;
+  windowId?: number;
 }
 
 export interface WidgetVisibility {

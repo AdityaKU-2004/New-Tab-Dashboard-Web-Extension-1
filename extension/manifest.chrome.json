@@ -10,18 +10,8 @@
   "permissions": [
     "storage",
     "bookmarks",
-    "tabs",
-    "identity"
+    "tabs"
   ],
-  "oauth2": {
-    "client_id": "217330540944-qvlrgelgpl3o216v1sfk6qvf27ohau4p.apps.googleusercontent.com",
-    "scopes": [
-      "https://www.googleapis.com/auth/gmail.readonly",
-      "https://www.googleapis.com/auth/userinfo.email",
-      "https://www.googleapis.com/auth/userinfo.profile",
-      "openid"
-    ]
-  },
   "background": {
     "service_worker": "service-worker.js",
     "type": "module"
