@@ -120,10 +120,21 @@ async function buildExtension() {
   validateDistribution('Chrome', chromeDistDir);
   validateDistribution('Firefox', firefoxDistDir);
 
-  console.log('\n🎉 Extension Build Complete!');
+  // 9. Package into .xpi and .zip distributions
+  console.log('\n📦 Step 8: Packaging .xpi and .zip distributions...');
+  try {
+    execSync('node scripts/package-extension.mjs', { cwd: rootDir, stdio: 'inherit' });
+  } catch (err) {
+    console.error('❌ Packaging step failed:', err);
+    process.exit(1);
+  }
+
+  console.log('\n🎉 Extension Build & Packaging Complete!');
   console.log('--------------------------------------------------');
-  console.log('📁 Chrome Extension:  dist/chrome-dist');
-  console.log('📁 Firefox Extension: dist/firefox-dist');
+  console.log('📁 Chrome Extension:       dist/chrome-dist');
+  console.log('📁 Firefox Extension:      dist/firefox-dist');
+  console.log('🦊 Firefox Package:        dist/cyberpunk-pro-firefox.xpi');
+  console.log('🌐 Chrome Store ZIP:       dist/cyberpunk-pro-chrome.zip');
   console.log('--------------------------------------------------');
 }
 
