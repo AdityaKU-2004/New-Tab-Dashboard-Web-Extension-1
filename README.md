@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="docs/svg/cyberpunk-hud-icon.svg" alt="Cyberpunk Pro HUD Emblem" width="84" height="84" />
+
 # 🌌 Cyberpunk Pro New Tab & HUD Dashboard
 
-<div align="center">
+<img src="docs/svg/hero-banner.svg" alt="Cyberpunk Pro New Tab & HUD Dashboard Animated Banner" width="100%" />
+
+<br/><br/>
 
 <!-- BADGES / STICKERS SECTION -->
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-00f3ff?style=for-the-badge&logo=googlechrome&logoColor=black)](https://developer.chrome.com/docs/extensions/mv3/intro/)
@@ -25,7 +31,7 @@
 
 *Engineered as a dual-target, production-grade **Manifest V3** WebExtension for Google Chrome, Chromium browsers, and Mozilla Firefox.*
 
-[Features](#-features-overview) • [Building the Project](#-how-to-build-the-project) • [Firefox .XPI Creation](#-how-to-create-firefox-xpi-file) • [Chrome Testing Guide](#-testing-in-google-chrome--chromium) • [Firefox Testing Guide](#-testing-in-mozilla-firefox) • [Troubleshooting](#-troubleshooting--faq)
+[Live SVG Demo](#-live-working-preview-animated-svg) • [Features](#-features-overview) • [Architecture](#-architecture--data-flow-live-svg) • [Building the Project](#-how-to-build-the-project) • [Firefox .XPI Creation](#-how-to-create-firefox-xpi-file) • [Chrome Testing Guide](#-testing-in-google-chrome--chromium) • [Firefox Testing Guide](#-testing-in-mozilla-firefox)
 
 </div>
 
@@ -35,6 +41,7 @@
 
 - [🌌 Cyberpunk Pro New Tab \& HUD Dashboard](#-cyberpunk-pro-new-tab--hud-dashboard)
   - [📑 Table of Contents](#-table-of-contents)
+  - [🎬 Live Working Preview (Animated SVG)](#-live-working-preview-animated-svg)
   - [⚡ Features Overview](#-features-overview)
     - [1. 🛩️ Tactical Cockpit \& Avionics Telemetry](#1-️-tactical-cockpit--avionics-telemetry)
     - [2. 🗂️ Live Open Tabs \& Session Switchboard](#2-️-live-open-tabs--session-switchboard)
@@ -42,6 +49,7 @@
     - [4. 🔖 Smart Bookmarks \& Quick Launch](#4--smart-bookmarks--quick-launch)
     - [5. ⏱️ Tactical Productivity Matrix](#5-️-tactical-productivity-matrix)
     - [6. 🎨 Aesthetic Customization \& Wallpaper Engine](#6--aesthetic-customization--wallpaper-engine)
+  - [🏛 Architecture \& Data Flow (Live SVG)](#-architecture--data-flow-live-svg)
   - [🛠 Tech Stack \& Tooling](#-tech-stack--tooling)
   - [📦 Project Directory Structure](#-project-directory-structure)
   - [🏗 How to Build the Project](#-how-to-build-the-project)
@@ -70,6 +78,26 @@
   - [📜 Available NPM Scripts](#-available-npm-scripts)
   - [❓ Troubleshooting \& FAQ](#-troubleshooting--faq)
   - [📄 License](#-license)
+
+---
+
+## 🎬 Live Working Preview (Animated SVG)
+
+> **Pure, zero-JavaScript animated SVGs** demonstrating the working New Tab cockpit, rotating tactical radar lock, live `chrome.tabs` switchboard, and productivity widgets directly inside Markdown:
+
+<div align="center">
+  <img src="docs/svg/live-hud-demo.svg" alt="Live Animated Cyberpunk Pro HUD Dashboard Preview" width="100%" />
+</div>
+
+<details>
+<summary>🔍 What is animating inside the Live SVG preview above?</summary>
+
+- **PFD Attitude Horizon**: Live pitch/roll ladder motion (`<animateTransform>` + `<animateMotion>`) behind fixed boresight crosshairs and Mach/Altitude readouts.
+- **Tactical Radar Sweep**: 360° rotating radar beam with pulsing `TGT-01` target lock box and 60 FPS telemetry bar.
+- **Live Open Tabs Switchboard**: Real browser tab sync pulse (`chrome.tabs` / `browser.tabs`) with instant JUMP / close indicators and zero mock data.
+- **Command Bar & Pomodoro Ring**: Blinking terminal cursor (`⌘K`) and animated SVG stroke-dashoffset focus countdown ring.
+
+</details>
 
 ---
 
@@ -107,6 +135,17 @@
 
 ---
 
+## 🏛 Architecture & Data Flow (Live SVG)
+
+<div align="center">
+  <img src="docs/svg/architecture-flow.svg" alt="Unified Manifest V3 Chrome and Firefox Architecture Live SVG" width="100%" />
+</div>
+
+- **Unified Browser API (`src/services/browser/browserApi.ts`)**: React components communicate through a single typed wrapper supporting both `chrome.*` (Chromium) and `browser.*` (Mozilla Firefox), with automatic `localStorage` fallback in local dev mode.
+- **Zero Remote Code**: Self-contained assets bundled locally for strict Manifest V3 CSP compliance.
+
+---
+
 ## 🛠 Tech Stack & Tooling
 
 | Layer | Technology | Rationale |
@@ -126,6 +165,14 @@
 
 ```
 .
+├── docs/
+│   └── svg/                         # Static & live-animated SVG diagrams and previews
+│       ├── cyberpunk-hud-icon.svg   # Static vector HUD emblem SVG
+│       ├── hero-banner.svg          # Animated cyberpunk HUD banner
+│       ├── live-hud-demo.svg        # Live working dashboard simulation SVG
+│       ├── architecture-flow.svg    # Animated dual-browser MV3 data flow SVG
+│       └── testing-workflow.svg     # Animated build -> .xpi -> browser test SVG
+│
 ├── extension/                       # WebExtension definitions & background scripts
 │   ├── background/
 │   │   └── service-worker.ts        # Manifest V3 background service worker
@@ -180,6 +227,10 @@
 ---
 
 ## 🏗 How to Build the Project
+
+<div align="center">
+  <img src="docs/svg/testing-workflow.svg" alt="Build, Package XPI, and Chrome/Firefox Testing Workflow SVG" width="100%" />
+</div>
 
 ### Prerequisites
 - **Node.js**: `v18.0.0` or higher (tested on Node 18, 20, 22+)

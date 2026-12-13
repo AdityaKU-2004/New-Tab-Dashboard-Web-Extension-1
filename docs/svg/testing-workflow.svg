@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 210" width="100%" height="210" role="img" aria-label="Build, Package XPI, and Browser Testing Pipeline SVG">
+  <defs>
+    <linearGradient id="pipeBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0c1328"/>
+    </linearGradient>
+    <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#00ff88"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="6" y="6" width="948" height="198" rx="14" fill="url(#pipeBg)" stroke="#1e293b" stroke-width="2"/>
+  <text x="28" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="2" fill="#00f3ff">
+    BUILD → PACKAGE (.XPI / .ZIP) → TEST WORKFLOW
+  </text>
+
+  <!-- Animated Progress Track -->
+  <line x1="120" y1="108" x2="840" y2="108" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+  <line x1="120" y1="108" x2="840" y2="108" stroke="url(#progressGrad)" stroke-width="4" stroke-dasharray="160 600" stroke-linecap="round">
+    <animate attributeName="stroke-dashoffset" values="160;-600" dur="3.4s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Step 1 -->
+  <rect x="28" y="56" width="204" height="122" rx="12" fill="#0f172a" stroke="#00f3ff" stroke-opacity="0.6" stroke-width="1.5"/>
+  <circle cx="52" cy="80" r="11" fill="#00f3ff" fill-opacity="0.18" stroke="#00f3ff"/>
+  <text x="48" y="84" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#00f3ff">1</text>
+  <text x="72" y="84" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#ffffff">COMPILE MV3</text>
+  <text x="44" y="112" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#38bdf8">$ npm run build</text>
+  <text x="44" y="134" font-family="'Inter', system-ui, sans-serif" font-size="11" fill="#94a3b8">• Vite React 19 bundle</text>
+  <text x="44" y="152" font-family="'Inter', system-ui, sans-serif" font-size="11" fill="#94a3b8">• esbuild Service Worker</text>
+
+  <!-- Step 2 -->
+  <rect x="260" y="56" width="204" height="122" rx="12" fill="#0f172a" stroke="#a855f7" stroke-opacity="0.6" stroke-width="1.5"/>
+  <circle cx="284" cy="80" r="11" fill="#a855f7" fill-opacity="0.18" stroke="#a855f7"/>
+  <text x="280" y="84" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#c084fc">2</text>
+  <text x="304" y="84" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#ffffff">CREATE .XPI/.ZIP</text>
+  <text x="276" y="112" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#c084fc">$ npm run package</text>
+  <text x="276" y="134" font-family="'Inter', system-ui, sans-serif" font-size="11" fill="#94a3b8">• cyberpunk-pro-firefox.xpi</text>
+  <text x="276" y="152" font-family="'Inter', system-ui, sans-serif" font-size="11" fill="#94a3b8">• cyberpunk-pro-chrome.zip</text>
+
+  <!-- Step 3 -->
+  <rect x="492" y="56" width="208" height="122" rx="12" fill="#0f172a" stroke="#4285F4" stroke-opacity="0.6" stroke-width="1.5"/>
+  <circle cx="516" cy="80" r="11" fill="#4285F4" fill-opacity="0.18" stroke="#4285F4"/>
+  <text x="512" y="84" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#60a5fa">3</text>
+  <text x="536" y="84" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#ffffff">TEST IN CHROME</text>
+  <text x="508" y="112" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#60a5fa">chrome://extensions</text>
+  <text x="508" y="134" font-family="'Inter', system-ui, sans-serif" font-size="11" fill="#94a3b8">• Developer Mode → ON</text>
+  <text x="508" y="152" font-family="'Inter', system-ui, sans-serif" font-size="11" fill="#94a3b8">• Load dist/chrome-dist</text>
+
+  <!-- Step 4 -->
+  <rect x="728" y="56" width="204" height="122" rx="12" fill="#0f172a" stroke="#FF7139" stroke-opacity="0.7" stroke-width="1.5"/>
+  <circle cx="752" cy="80" r="11" fill="#FF7139" fill-opacity="0.2" stroke="#FF7139"/>
+  <text x="748" y="84" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#fb923c">4</text>
+  <text x="772" y="84" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#ffffff">TEST IN FIREFOX</text>
+  <text x="744" y="112" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#fb923c">about:debugging</text>
+  <text x="744" y="134" font-family="'Inter', system-ui, sans-serif" font-size="11" fill="#94a3b8">• Load Temporary Add-on</text>
+  <text x="744" y="152" font-family="'Inter', system-ui, sans-serif" font-size="11" fill="#94a3b8">• Select manifest.json / .xpi</text>
+</svg>

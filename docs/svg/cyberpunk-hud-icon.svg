@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Cyberpunk Pro HUD Vector Emblem">
+  <defs>
+    <linearGradient id="emblemBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#111834"/>
+    </linearGradient>
+    <linearGradient id="emblemStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="100%" stop-color="#ff0055"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="url(#emblemBg)" stroke="url(#emblemStroke)" stroke-width="4"/>
+  <circle cx="64" cy="64" r="38" fill="none" stroke="#00f3ff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 6"/>
+  <circle cx="64" cy="64" r="24" fill="none" stroke="#ff0055" stroke-opacity="0.7" stroke-width="2.5"/>
+  <path d="M 64 22 L 64 36 M 64 92 L 64 106 M 22 64 L 36 64 M 92 64 L 106 64" stroke="#00f3ff" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="64,42 82,76 46,76" fill="none" stroke="#00ff88" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="64" cy="65" r="4.5" fill="#00f3ff"/>
+</svg>

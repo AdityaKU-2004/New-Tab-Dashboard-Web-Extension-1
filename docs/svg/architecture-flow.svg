@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="100%" height="320" role="img" aria-label="Dual Browser Manifest V3 Live Architecture Diagram">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0b1326"/>
+    </linearGradient>
+    <filter id="dotGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="6" y="6" width="948" height="308" rx="14" fill="url(#archBg)" stroke="#1e293b" stroke-width="2"/>
+  <text x="28" y="36" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="2" fill="#00f3ff">
+    ARCHITECTURE // UNIFIED MANIFEST V3 DATA FLOW
+  </text>
+
+  <!-- Connection Paths -->
+  <path id="pathTopChrome" d="M 250 156 L 360 156 C 420 156 420 96 485 96 L 620 96" fill="none" stroke="#4285F4" stroke-opacity="0.45" stroke-width="2.5"/>
+  <path id="pathBottomFirefox" d="M 250 156 L 360 156 C 420 156 420 226 485 226 L 620 226" fill="none" stroke="#FF7139" stroke-opacity="0.45" stroke-width="2.5"/>
+  <path id="pathChromeOut" d="M 790 96 L 840 96" fill="none" stroke="#00ff88" stroke-opacity="0.5" stroke-width="2"/>
+  <path id="pathFirefoxOut" d="M 790 226 L 840 226" fill="none" stroke="#00ff88" stroke-opacity="0.5" stroke-width="2"/>
+
+  <!-- Animated Data Packets -->
+  <circle r="5" fill="#00f3ff" filter="url(#dotGlow)">
+    <animateMotion dur="2.6s" repeatCount="indefinite">
+      <mpath href="#pathTopChrome"/>
+    </animateMotion>
+  </circle>
+  <circle r="5" fill="#ff7139" filter="url(#dotGlow)">
+    <animateMotion dur="2.6s" begin="0.8s" repeatCount="indefinite">
+      <mpath href="#pathBottomFirefox"/>
+    </animateMotion>
+  </circle>
+  <circle r="4" fill="#00ff88" filter="url(#dotGlow)">
+    <animateMotion dur="1.4s" repeatCount="indefinite">
+      <mpath href="#pathChromeOut"/>
+    </animateMotion>
+  </circle>
+  <circle r="4" fill="#00ff88" filter="url(#dotGlow)">
+    <animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite">
+      <mpath href="#pathFirefoxOut"/>
+    </animateMotion>
+  </circle>
+
+  <!-- Node 1: React 19 UI -->
+  <rect x="28" y="96" width="222" height="120" rx="12" fill="#0f172a" stroke="#00f3ff" stroke-width="1.8"/>
+  <text x="46" y="126" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#00f3ff">NEW TAB REACT UI</text>
+  <text x="46" y="148" font-family="'Inter', system-ui, sans-serif" font-size="12" fill="#e2e8f0">• Fighter Jet Cockpit HUD</text>
+  <text x="46" y="168" font-family="'Inter', system-ui, sans-serif" font-size="12" fill="#e2e8f0">• Real Tabs Switchboard</text>
+  <text x="46" y="188" font-family="'Inter', system-ui, sans-serif" font-size="12" fill="#e2e8f0">• Bookmarks, Tasks &amp; Notes</text>
+
+  <!-- Node 2: Abstraction Layer -->
+  <rect x="296" y="114" width="150" height="84" rx="10" fill="#0b132b" stroke="#a855f7" stroke-width="1.8"/>
+  <text x="310" y="142" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#c084fc">browserApi.ts</text>
+  <text x="310" y="162" font-family="'Inter', system-ui, sans-serif" font-size="11" fill="#cbd5e1">tabs • bookmarks</text>
+  <text x="310" y="179" font-family="'Inter', system-ui, sans-serif" font-size="11" fill="#cbd5e1">storage • runtime</text>
+
+  <!-- Node 3A: Chrome Target -->
+  <rect x="500" y="54" width="290" height="84" rx="12" fill="#0f172a" stroke="#4285F4" stroke-width="1.8"/>
+  <circle cx="524" cy="80" r="7" fill="#4285F4"/>
+  <text x="540" y="84" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#60a5fa">GOOGLE CHROME / EDGE / BRAVE</text>
+  <text x="518" y="106" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#94a3b8">chrome.* APIs + manifest.chrome.json</text>
+  <text x="518" y="124" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#00ff88">→ dist/chrome-dist/ (Load Unpacked)</text>
+
+  <!-- Node 3B: Firefox Target -->
+  <rect x="500" y="184" width="290" height="84" rx="12" fill="#0f172a" stroke="#FF7139" stroke-width="1.8"/>
+  <circle cx="524" cy="210" r="7" fill="#FF7139"/>
+  <text x="540" y="214" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#fb923c">MOZILLA FIREFOX (GECKO MV3)</text>
+  <text x="518" y="236" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#94a3b8">browser.* APIs + manifest.firefox.json</text>
+  <text x="518" y="254" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#00ff88">→ dist/firefox-dist/ (about:debugging)</text>
+
+  <!-- Output Artifacts -->
+  <rect x="822" y="64" width="114" height="64" rx="10" fill="#052e16" stroke="#00ff88" stroke-opacity="0.7"/>
+  <text x="838" y="91" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#00ff88">CHROME .ZIP</text>
+  <text x="836" y="110" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#a7f3d0">Store Package</text>
+
+  <rect x="822" y="194" width="114" height="64" rx="10" fill="#2e1005" stroke="#FF7139" stroke-opacity="0.8"/>
+  <text x="836" y="221" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#fb923c">FIREFOX .XPI</text>
+  <text x="836" y="240" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#fed7aa">Add-on Bundle</text>
+</svg>
