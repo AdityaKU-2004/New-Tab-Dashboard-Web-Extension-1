@@ -22,5 +22,10 @@
     },
     "allowImportingTsExtensions": true,
     "noEmit": true
-  }
+  },
+  "exclude": [
+    "docs-site",
+    "node_modules",
+    "dist"
+  ]
 }

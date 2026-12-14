@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%" height="520" role="img" aria-label="Live Animated Cyberpunk Pro HUD Dashboard Working Preview">
+  <defs>
+    <linearGradient id="hudBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#040711"/>
+      <stop offset="60%" stop-color="#081124"/>
+      <stop offset="100%" stop-color="#11071e"/>
+    </linearGradient>
+    <linearGradient id="cyanMagenta" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="100%" stop-color="#ff0055"/>
+    </linearGradient>
+    <linearGradient id="radarSweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#00f3ff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="hudGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#00f3ff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <clipPath id="pfdClip">
+      <rect x="44" y="132" width="250" height="190" rx="8"/>
+    </clipPath>
+    <clipPath id="browserClip">
+      <rect x="12" y="12" width="936" height="496" rx="14"/>
+    </clipPath>
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Browser Window Chrome -->
+  <rect x="12" y="12" width="936" height="496" rx="14" fill="url(#hudBg)" stroke="#1e293b" stroke-width="2"/>
+
+  <g clip-path="url(#browserClip)">
+    <!-- Background Grid -->
+    <rect x="12" y="12" width="936" height="496" fill="url(#hudGrid)"/>
+
+    <!-- Top Browser Tab Strip -->
+    <rect x="12" y="12" width="936" height="38" fill="#070b17"/>
+    <circle cx="34" cy="31" r="5.5" fill="#ff5f56"/>
+    <circle cx="52" cy="31" r="5.5" fill="#ffbd2e"/>
+    <circle cx="70" cy="31" r="5.5" fill="#27c93f"/>
+
+    <!-- Active New Tab Pill -->
+    <path d="M 94 50 L 102 22 Q 104 18 110 18 L 288 18 Q 294 18 296 22 L 304 50 Z" fill="#0d172e" stroke="#00f3ff" stroke-opacity="0.4" stroke-width="1"/>
+    <circle cx="116" cy="34" r="4" fill="#00f3ff">
+      <animate attributeName="opacity" values="1;0.4;1" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <text x="128" y="38" font-family="'Inter', system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0">New Tab — Cyberpunk Pro</text>
+
+    <!-- Address Bar -->
+    <rect x="316" y="21" width="440" height="22" rx="11" fill="#0f172a" stroke="#1e293b"/>
+    <text x="332" y="36" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#64748b">chrome-extension://cyberpunk-pro-hud/index.html</text>
+
+    <!-- Status Indicator on Top Right -->
+    <circle cx="826" cy="31" r="4" fill="#00ff88">
+      <animate attributeName="opacity" values="1;0.2;1" dur="1.1s" repeatCount="indefinite"/>
+    </circle>
+    <text x="836" y="35" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#00ff88">MV3 ACTIVE</text>
+
+    <!-- Dashboard Header Bar -->
+    <rect x="28" y="64" width="904" height="44" rx="10" fill="#0b1327" fill-opacity="0.88" stroke="#00f3ff" stroke-opacity="0.3"/>
+    <text x="46" y="91" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" font-weight="800" fill="#00f3ff" filter="url(#neonGlow)">CYBERPUNK//HUD</text>
+
+    <!-- Animated Command Bar inside Header -->
+    <rect x="230" y="72" width="380" height="28" rx="6" fill="#050914" stroke="#334155"/>
+    <text x="244" y="90" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#94a3b8">&gt; search web, tabs, bookmarks...</text>
+    <rect x="466" y="79" width="7" height="14" fill="#00f3ff">
+      <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="562" y="77" width="40" height="18" rx="4" fill="#1e293b"/>
+    <text x="570" y="90" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#cbd5e1">⌘K</text>
+
+    <!-- Live Clock Display -->
+    <text x="804" y="89" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" font-weight="800" fill="#ffffff">09:42:18</text>
+    <text x="888" y="88" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#ff0055">UTC</text>
+
+    <!-- PANEL 1: FIGHTER JET PFD & ATTITUDE HUD -->
+    <rect x="28" y="120" width="282" height="248" rx="12" fill="#091124" fill-opacity="0.9" stroke="#00f3ff" stroke-opacity="0.35"/>
+    <text x="44" y="142" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#00f3ff">PFD // ATTITUDE &amp; TELEMETRY</text>
+
+    <!-- Artificial Horizon Viewport -->
+    <rect x="44" y="150" width="250" height="170" rx="8" fill="#030712" stroke="#00f3ff" stroke-opacity="0.3"/>
+    <g clip-path="url(#pfdClip)">
+      <!-- Moving Horizon & Pitch Ladder -->
+      <g transform="translate(169, 235)">
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="6s" repeatCount="indefinite"/>
+          <!-- Sky / Ground subtle tint -->
+          <rect x="-180" y="-160" width="360" height="160" fill="#00f3ff" fill-opacity="0.06"/>
+          <rect x="-180" y="0" width="360" height="160" fill="#ff0055" fill-opacity="0.06"/>
+          <!-- Horizon line -->
+          <line x1="-140" y1="0" x2="140" y2="0" stroke="#00ff88" stroke-width="1.8"/>
+          <!-- Pitch Ladder Lines -->
+          <line x1="-42" y1="-26" x2="-14" y2="-26" stroke="#00f3ff" stroke-width="1.5"/>
+          <line x1="14" y1="-26" x2="42" y2="-26" stroke="#00f3ff" stroke-width="1.5"/>
+          <line x1="-30" y1="-52" x2="30" y2="-52" stroke="#00f3ff" stroke-width="1.2" stroke-dasharray="6 4"/>
+          <line x1="-42" y1="26" x2="-14" y2="26" stroke="#ff0055" stroke-width="1.5"/>
+          <line x1="14" y1="26" x2="42" y2="26" stroke="#ff0055" stroke-width="1.5"/>
+          <animateMotion path="M 0,-6 L 0,6 L 0,-6" dur="4.5s" repeatCount="indefinite"/>
+        </g>
+        <!-- Fixed Aircraft Bore Sight -->
+        <path d="M -24 0 L -8 0 L 0 8 L 8 0 L 24 0" fill="none" stroke="#facc15" stroke-width="2.2"/>
+        <circle cx="0" cy="0" r="2.5" fill="#facc15"/>
+      </g>
+    </g>
+
+    <!-- Speed & Altitude Tapes inside PFD -->
+    <rect x="48" y="218" width="44" height="24" rx="4" fill="#050b18" stroke="#00f3ff"/>
+    <text x="54" y="234" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#00f3ff">640KT</text>
+    <rect x="242" y="218" width="48" height="24" rx="4" fill="#050b18" stroke="#00ff88"/>
+    <text x="247" y="234" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#00ff88">24.5K</text>
+
+    <!-- Bottom HUD Stats Bar -->
+    <text x="44" y="346" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#94a3b8">MACH <tspan fill="#00f3ff" font-weight="700">1.42</tspan></text>
+    <text x="128" y="346" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#94a3b8">G-LOAD <tspan fill="#facc15" font-weight="700">2.8G</tspan></text>
+    <text x="218" y="346" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#94a3b8">HDG <tspan fill="#00ff88" font-weight="700">285°</tspan></text>
+
+    <!-- PANEL 2: TACTICAL RADAR & ENGINE TELEMETRY -->
+    <rect x="324" y="120" width="292" height="248" rx="12" fill="#091124" fill-opacity="0.9" stroke="#ff0055" stroke-opacity="0.35"/>
+    <text x="340" y="142" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#ff4d88">RADAR SWEEP // LOCK TRACKER</text>
+
+    <!-- Radar Circle -->
+    <g transform="translate(470, 232)">
+      <circle cx="0" cy="0" r="76" fill="#030712" stroke="#00f3ff" stroke-opacity="0.4" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="50" fill="none" stroke="#00f3ff" stroke-opacity="0.2" stroke-dasharray="4 4"/>
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#00f3ff" stroke-opacity="0.2"/>
+      <line x1="-76" y1="0" x2="76" y2="0" stroke="#00f3ff" stroke-opacity="0.15"/>
+      <line x1="0" y1="-76" x2="0" y2="76" stroke="#00f3ff" stroke-opacity="0.15"/>
+
+      <!-- Rotating Radar Beam -->
+      <g>
+        <path d="M 0 0 L 0 -75 A 75 75 0 0 1 53 -53 Z" fill="url(#radarSweepGrad)"/>
+        <line x1="0" y1="0" x2="0" y2="-75" stroke="#00f3ff" stroke-width="2" filter="url(#neonGlow)"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3.5s" repeatCount="indefinite"/>
+      </g>
+
+      <!-- Target Blips -->
+      <g transform="translate(34, -28)">
+        <rect x="-7" y="-7" width="14" height="14" fill="none" stroke="#ff0055" stroke-width="1.5">
+          <animate attributeName="opacity" values="1;0.3;1" dur="1.2s" repeatCount="indefinite"/>
+        </rect>
+        <circle cx="0" cy="0" r="3" fill="#ff0055"/>
+        <text x="11" y="4" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#ff4d88">TGT-01</text>
+      </g>
+      <circle cx="-38" cy="24" r="3.5" fill="#00ff88">
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="2.1s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="18" cy="44" r="3" fill="#00f3ff">
+        <animate attributeName="opacity" values="1;0.2;1" dur="1.7s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Animated Waveform Strip at bottom of Radar Panel -->
+    <text x="340" y="346" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#00ff88">SYS NOMINAL • 60 FPS</text>
+    <rect x="492" y="336" width="108" height="12" rx="3" fill="#050b18" stroke="#1e293b"/>
+    <rect x="494" y="338" width="76" height="8" rx="2" fill="url(#cyanMagenta)">
+      <animate attributeName="width" values="54;96;68;88;54" dur="3s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- PANEL 3: REAL BROWSER TABS SWITCHBOARD (ZERO MOCK DATA) -->
+    <rect x="630" y="120" width="302" height="248" rx="12" fill="#091124" fill-opacity="0.9" stroke="#00ff88" stroke-opacity="0.4"/>
+    <text x="646" y="142" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#00ff88">LIVE OPEN TABS (chrome.tabs)</text>
+    <rect x="868" y="129" width="48" height="18" rx="9" fill="#00ff88" fill-opacity="0.16" stroke="#00ff88" stroke-opacity="0.5"/>
+    <text x="877" y="142" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#00ff88">REAL</text>
+
+    <!-- Live Tab Item 1 -->
+    <g transform="translate(644, 158)">
+      <rect x="0" y="0" width="274" height="46" rx="8" fill="#0f172a" stroke="#00f3ff" stroke-opacity="0.45"/>
+      <circle cx="18" cy="23" r="8" fill="#1e293b" stroke="#00f3ff"/>
+      <text x="34" y="20" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="600" fill="#f8fafc">GitHub — Pull Requests #42</text>
+      <text x="34" y="36" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#64748b">github.com • Active Window</text>
+      <rect x="228" y="14" width="34" height="18" rx="4" fill="#00f3ff" fill-opacity="0.18"/>
+      <text x="234" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" font-weight="700" fill="#00f3ff">JUMP</text>
+    </g>
+
+    <!-- Live Tab Item 2 (Animated Highlight Pulse) -->
+    <g transform="translate(644, 214)">
+      <rect x="0" y="0" width="274" height="46" rx="8" fill="#0f172a" stroke="#334155">
+        <animate attributeName="stroke" values="#334155;#00ff88;#334155" dur="3.2s" repeatCount="indefinite"/>
+      </rect>
+      <circle cx="18" cy="23" r="8" fill="#1e293b" stroke="#ff7139"/>
+      <text x="34" y="20" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="600" fill="#f8fafc">MDN — Manifest V3 WebExtensions</text>
+      <text x="34" y="36" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#64748b">developer.mozilla.org • Pinned</text>
+      <text x="252" y="27" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#94a3b8">✕</text>
+    </g>
+
+    <!-- Live Tab Item 3 -->
+    <g transform="translate(644, 270)">
+      <rect x="0" y="0" width="274" height="46" rx="8" fill="#0f172a" stroke="#334155"/>
+      <circle cx="18" cy="23" r="8" fill="#1e293b" stroke="#a855f7"/>
+      <text x="34" y="20" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="600" fill="#f8fafc">Local Dev Server — Vite :3000</text>
+      <text x="34" y="36" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#64748b">localhost:3000 • Tab #108</text>
+      <text x="252" y="27" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#94a3b8">✕</text>
+    </g>
+
+    <text x="646" y="346" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#94a3b8">AUTO-SYNC ON FOCUS • ZERO MOCK</text>
+
+    <!-- BOTTOM ROW WIDGETS -->
+    <!-- Pomodoro Progress Card -->
+    <rect x="28" y="382" width="282" height="106" rx="12" fill="#091124" fill-opacity="0.9" stroke="#a855f7" stroke-opacity="0.4"/>
+    <text x="44" y="405" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#c084fc">FOCUS TIMER // POMODORO</text>
+    <g transform="translate(82, 446)">
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#1e293b" stroke-width="5"/>
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#a855f7" stroke-width="5" stroke-dasharray="150.8" stroke-dashoffset="42" stroke-linecap="round" transform="rotate(-90)">
+        <animate attributeName="stroke-dashoffset" values="140;20;140" dur="8s" repeatCount="indefinite"/>
+      </circle>
+      <text x="-15" y="4" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#ffffff">24:15</text>
+    </g>
+    <text x="128" y="440" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Deep Work Session</text>
+    <text x="128" y="460" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#94a3b8">INTERVAL 2/4 • ACTIVE</text>
+
+    <!-- Bookmarks & Quick Links Card -->
+    <rect x="324" y="382" width="292" height="106" rx="12" fill="#091124" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.35"/>
+    <text x="340" y="405" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#38bdf8">NATIVE BOOKMARKS SYNC</text>
+    <g transform="translate(340, 420)">
+      <rect x="0" y="0" width="80" height="48" rx="8" fill="#0f172a" stroke="#1e293b"/>
+      <text x="16" y="29" font-family="'Inter', system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0">GitHub</text>
+      <rect x="90" y="0" width="80" height="48" rx="8" fill="#0f172a" stroke="#1e293b"/>
+      <text x="108" y="29" font-family="'Inter', system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0">Docs</text>
+      <rect x="180" y="0" width="80" height="48" rx="8" fill="#0f172a" stroke="#1e293b"/>
+      <text x="195" y="29" font-family="'Inter', system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0">Console</text>
+    </g>
+
+    <!-- Tasks & Notes Card -->
+    <rect x="630" y="382" width="302" height="106" rx="12" fill="#091124" fill-opacity="0.9" stroke="#f59e0b" stroke-opacity="0.35"/>
+    <text x="646" y="405" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#fbbf24">MISSION CHECKLIST // LOCAL</text>
+    <rect x="646" y="420" width="12" height="12" rx="3" fill="#00ff88"/>
+    <text x="666" y="430" font-family="'Inter', system-ui, sans-serif" font-size="12" fill="#94a3b8" text-decoration="line-through">Build Chrome &amp; Firefox MV3 Bundles</text>
+    <rect x="646" y="442" width="12" height="12" rx="3" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="666" y="452" font-family="'Inter', system-ui, sans-serif" font-size="12" fill="#f8fafc">Verify .XPI package in Firefox</text>
+    <rect x="646" y="464" width="12" height="12" rx="3" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="666" y="474" font-family="'Inter', system-ui, sans-serif" font-size="12" fill="#cbd5e1">Inspect real browser tabs switchboard</text>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting — Cyberpunk Pro New Tab Dashboard Docs</title>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var search = window.location.search;
+        var hash = window.location.hash;
+        if (hash) return;
+        var segments = path.split('/').filter(Boolean);
+        // Preserve repository subpath if hosted on GitHub Pages (/<repo>/...)
+        var basePath = segments.length > 0 ? '/' + segments[0] + '/' : '/';
+        var routePart = segments.slice(1).join('/');
+        var target = basePath + (routePart ? '#/' + routePart + search : '');
+        window.location.replace(target);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to documentation...</p>
+  </body>
+</html>

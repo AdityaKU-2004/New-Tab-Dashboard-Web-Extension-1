@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="100%" height="220" role="img" aria-label="Cyberpunk Pro New Tab &amp; HUD Dashboard Animated Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="50%" stop-color="#0a1026"/>
+      <stop offset="100%" stop-color="#12071f"/>
+    </linearGradient>
+    <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#ff0055"/>
+    </linearGradient>
+    <linearGradient id="scanSweep" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00f3ff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#00f3ff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00f3ff" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="frameClip">
+      <rect x="8" y="8" width="944" height="204" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <!-- Base Frame -->
+  <rect x="8" y="8" width="944" height="204" rx="14" fill="url(#bgGrad)" stroke="#00f3ff" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <g clip-path="url(#frameClip)">
+    <!-- Cyber Grid -->
+    <rect x="8" y="8" width="944" height="204" fill="url(#grid)"/>
+
+    <!-- Ambient Glow Orbs -->
+    <circle cx="140" cy="40" r="140" fill="#00f3ff" opacity="0.07"/>
+    <circle cx="830" cy="180" r="160" fill="#ff0055" opacity="0.08"/>
+
+    <!-- Animated Vertical Scan Sweep -->
+    <rect x="8" y="-60" width="944" height="60" fill="url(#scanSweep)">
+      <animate attributeName="y" values="-60;220;-60" dur="5s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Corner HUD Brackets -->
+    <path d="M 24 44 L 24 24 L 54 24" fill="none" stroke="#00f3ff" stroke-width="2.5"/>
+    <path d="M 936 44 L 936 24 L 906 24" fill="none" stroke="#ff0055" stroke-width="2.5"/>
+    <path d="M 24 176 L 24 196 L 54 196" fill="none" stroke="#00f3ff" stroke-width="2.5"/>
+    <path d="M 936 176 L 936 196 L 906 196" fill="none" stroke="#ff0055" stroke-width="2.5"/>
+
+    <!-- Left Rotating Reticle -->
+    <g transform="translate(108, 110)">
+      <circle cx="0" cy="0" r="54" fill="none" stroke="#00f3ff" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="8 6">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="40" fill="none" stroke="#ff0055" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="22 14 6 14">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="9s" repeatCount="indefinite"/>
+      </circle>
+      <polygon points="0,-24 21,14 -21,14" fill="none" stroke="#00f3ff" stroke-width="2" filter="url(#glow)"/>
+      <circle cx="0" cy="2" r="4" fill="#00ff88">
+        <animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Main Title -->
+    <text x="192" y="88" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="4" fill="#00f3ff">
+      SYSTEM ONLINE // MANIFEST V3 WEBEXTENSION
+    </text>
+    <text x="192" y="128" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="38" font-weight="900" letter-spacing="1.5" fill="#ffffff" filter="url(#glow)">
+      CYBERPUNK PRO <tspan fill="url(#neonCyan)">HUD</tspan>
+    </text>
+    <text x="192" y="158" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="15" fill="#94a3b8">
+      Tactical New Tab Cockpit • Live Browser Tabs Switchboard • Chrome &amp; Firefox (.XPI)
+    </text>
+
+    <!-- Right Live Telemetry Pill Stack -->
+    <g transform="translate(758, 46)">
+      <rect x="0" y="0" width="164" height="32" rx="6" fill="#0f172a" fill-opacity="0.85" stroke="#00ff88" stroke-opacity="0.5"/>
+      <circle cx="18" cy="16" r="4.5" fill="#00ff88">
+        <animate attributeName="opacity" values="1;0.25;1" dur="1.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="32" y="20" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#00ff88">LIVE TABS SYNC</text>
+
+      <rect x="0" y="42" width="164" height="32" rx="6" fill="#0f172a" fill-opacity="0.85" stroke="#00f3ff" stroke-opacity="0.5"/>
+      <circle cx="18" cy="58" r="4.5" fill="#00f3ff">
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" repeatCount="indefinite"/>
+      </circle>
+      <text x="32" y="62" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#00f3ff">CHROME + FIREFOX</text>
+
+      <rect x="0" y="84" width="164" height="32" rx="6" fill="#0f172a" fill-opacity="0.85" stroke="#ff0055" stroke-opacity="0.5"/>
+      <circle cx="18" cy="100" r="4.5" fill="#ff0055">
+        <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="32" y="104" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#ff4d88">ZERO MOCK DATA</text>
+    </g>
+
+    <!-- Animated Bottom Data Stream Line -->
+    <line x1="24" y1="196" x2="936" y2="196" stroke="#1e293b" stroke-width="1"/>
+    <rect x="24" y="194.5" width="90" height="3" rx="1.5" fill="url(#neonCyan)">
+      <animate attributeName="x" values="24;846;24" dur="4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>
