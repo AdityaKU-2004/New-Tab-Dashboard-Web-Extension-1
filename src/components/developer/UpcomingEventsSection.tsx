@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { storageService } from '../../services/storageService';
+import { normalizeUserHttpUrl, sanitizeHttpUrl } from '../../utils/url';
 import {
   Calendar as CalendarIcon,
   Plus,
@@ -67,10 +68,7 @@ export const UpcomingEventsSection: React.FC = () => {
     e.preventDefault();
     if (!eventTitle.trim() || !eventTime.trim()) return;
 
-    let formattedLink = eventLink.trim();
-    if (formattedLink && !/^https?:\/\//i.test(formattedLink)) {
-      formattedLink = `https://${formattedLink}`;
-    }
+    const formattedLink = normalizeUserHttpUrl(eventLink) || '';
 
     const newEv: UpcomingEventItem = {
       id: `ev-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
@@ -286,9 +284,9 @@ export const UpcomingEventsSection: React.FC = () => {
 
               {/* Actions */}
               <div className="flex items-center gap-1.5 shrink-0">
-                {ev.linkUrl && (
+                {sanitizeHttpUrl(ev.linkUrl) && (
                   <a
-                    href={ev.linkUrl}
+                    href={sanitizeHttpUrl(ev.linkUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-1 text-[#58A6FF] light:text-blue-600 hover:text-[#79C0FF] light:hover:text-blue-700 hover:bg-[#21262D] light:hover:bg-slate-200 rounded transition-colors"

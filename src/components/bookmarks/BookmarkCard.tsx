@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { Globe, Trash2, ExternalLink } from 'lucide-react';
 import { useDashboardStore } from '../../store/useDashboardStore';
 import { tabService } from '../../services/tabService';
+import { sanitizeHttpUrl, sanitizeMediaUrl } from '../../utils/url';
 
 interface BookmarkCardProps {
   bookmark: Bookmark;
@@ -30,6 +31,9 @@ export const BookmarkCard: React.FC<BookmarkCardProps> = ({ bookmark }) => {
     });
   };
 
+  const safeHref = sanitizeHttpUrl(bookmark.url) || '#';
+  const safeIcon = sanitizeMediaUrl(bookmark.icon);
+
   return (
     <motion.div
       whileHover={enableAnimations ? { scale: 1.04, y: -2 } : undefined}
@@ -50,16 +54,16 @@ export const BookmarkCard: React.FC<BookmarkCardProps> = ({ bookmark }) => {
       </button>
 
       <a
-        href={bookmark.url}
+        href={safeHref}
         onClick={handleBookmarkClick}
         target="_self"
         rel="noopener noreferrer"
         className="flex flex-col items-center justify-center w-full h-full gap-2 text-decoration-none"
       >
         <div className="w-10 h-10 rounded-xl bg-white/10 light:bg-slate-100 flex items-center justify-center p-2 border border-white/10 light:border-slate-200 shadow-inner group-hover:scale-105 transition-transform">
-          {bookmark.icon && !imgError ? (
+          {safeIcon && !imgError ? (
             <img
-              src={bookmark.icon}
+              src={safeIcon}
               alt={bookmark.title}
               onError={() => setImgError(true)}
               className="w-6 h-6 object-contain rounded-sm"

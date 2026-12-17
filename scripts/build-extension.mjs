@@ -54,12 +54,16 @@ async function buildExtension() {
   }
   fs.mkdirSync(distDir, { recursive: true });
 
-  // 3. Build React Web App with Vite into temporary folder
+  // 3. Build React Web App with Vite into temporary folder (always in production mode)
   console.log('⚡ Step 3: Compiling React Application with Vite...');
   try {
     execSync(`npx vite build --outDir "${tmpBuildDir}"`, {
       cwd: rootDir,
       stdio: 'inherit',
+      env: {
+        ...process.env,
+        NODE_ENV: 'production',
+      },
     });
   } catch (err) {
     console.error('❌ Vite build failed:', err);
@@ -78,6 +82,9 @@ async function buildExtension() {
       target: 'es2020',
       format: 'esm',
       minify: true,
+      define: {
+        'process.env.NODE_ENV': '"production"',
+      },
     });
     console.log('✅ Service worker compiled successfully');
   } catch (err) {
@@ -172,6 +179,17 @@ function validateDistribution(name, dirPath) {
 
   if (parsedManifest.chrome_url_overrides?.newtab !== 'index.html') {
     throw new Error(`[${name}] New tab override not pointing to index.html`);
+  }
+
+  if (name === 'Firefox') {
+    const gecko = parsedManifest.browser_specific_settings?.gecko;
+    if (!gecko?.id) {
+      throw new Error(`[${name}] Missing browser_specific_settings.gecko.id`);
+    }
+    const requiredPerms = gecko.data_collection_permissions?.required;
+    if (!Array.isArray(requiredPerms) || requiredPerms.length === 0) {
+      throw new Error(`[${name}] Missing browser_specific_settings.gecko.data_collection_permissions.required`);
+    }
   }
 
   // Check required icons

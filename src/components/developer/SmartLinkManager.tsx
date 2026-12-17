@@ -3,6 +3,7 @@ import { Bookmark, BookmarkFolder } from '../../types';
 import { useDashboardStore } from '../../store/useDashboardStore';
 import { SmartLinkCard } from './SmartLinkCard';
 import { EditBookmarkModal } from './EditBookmarkModal';
+import { sanitizeHttpUrl, sanitizeMediaUrl } from '../../utils/url';
 import {
   Bookmark as BookmarkIcon,
   Search,
@@ -535,19 +536,22 @@ export const SmartLinkManager: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
-                {quickLinks.map((ql, idx) => (
+                {quickLinks.map((ql, idx) => {
+                  const safeHref = sanitizeHttpUrl(ql.url) || '#';
+                  const safeIcon = sanitizeMediaUrl(ql.icon);
+                  return (
                   <a
                     key={ql.id}
-                    href={ql.url}
+                    href={safeHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => recordBookmarkClick(ql.id)}
                     className="flex items-center justify-between p-2 rounded bg-[#161B22] border border-[#30363D] hover:border-[#58A6FF] hover:bg-[#1C212B] transition-all group text-xs text-[#E6EDF3] truncate cursor-pointer"
                   >
                     <div className="flex items-center gap-2 truncate">
-                      {ql.icon ? (
+                      {safeIcon ? (
                         <img
-                          src={ql.icon}
+                          src={safeIcon}
                           alt={ql.title}
                           className="w-3.5 h-3.5 rounded object-contain shrink-0"
                           onError={(e) => {
@@ -566,7 +570,8 @@ export const SmartLinkManager: React.FC = () => {
                       ⌘{idx + 1}
                     </span>
                   </a>
-                ))}
+                );
+                })}
               </div>
             </div>
           )}

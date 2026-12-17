@@ -13,6 +13,7 @@ import {
   AccentColor,
   ThemeMode
 } from '../types';
+import { normalizeUserHttpUrl, sanitizeHttpUrl } from '../utils/url';
 import { INITIAL_QUOTES } from '../mock/quotes';
 import { INITIAL_WALLPAPERS } from '../mock/wallpapers';
 import { INITIAL_BOOKMARKS, INITIAL_FOLDERS } from '../mock/bookmarks';
@@ -246,7 +247,8 @@ export const useDashboardStore = create<DashboardStore>()(
 
       bookmarks: INITIAL_BOOKMARKS,
       addBookmark: (title, url, category, description, tags, folderId, isQuickLink) => {
-        const formattedUrl = url.startsWith('http://') || url.startsWith('https://') ? url : `https://${url}`;
+        const formattedUrl = normalizeUserHttpUrl(url);
+        if (!formattedUrl) return;
         let domain = 'google.com';
         try {
           domain = new URL(formattedUrl).hostname;
@@ -257,7 +259,7 @@ export const useDashboardStore = create<DashboardStore>()(
           id: 'bm_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
           title: title || 'New Bookmark',
           url: formattedUrl,
-          icon: `https://www.google.com/s2/favicons?domain=${domain}&sz=64`,
+          icon: `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`,
           category: category || 'General',
           description,
           tags,
@@ -268,12 +270,22 @@ export const useDashboardStore = create<DashboardStore>()(
         };
         set((state) => ({ bookmarks: [newBm, ...(state.bookmarks || [])] }));
       },
-      updateBookmark: (id, updates) =>
+      updateBookmark: (id, updates) => {
+        const sanitizedUpdates = { ...updates };
+        if (typeof sanitizedUpdates.url === 'string') {
+          const safeUrl = sanitizeHttpUrl(sanitizedUpdates.url) || normalizeUserHttpUrl(sanitizedUpdates.url);
+          if (!safeUrl) {
+            delete sanitizedUpdates.url;
+          } else {
+            sanitizedUpdates.url = safeUrl;
+          }
+        }
         set((state) => ({
           bookmarks: (state.bookmarks || []).map((b) =>
-            b.id === id ? { ...b, ...updates } : b
+            b.id === id ? { ...b, ...sanitizedUpdates } : b
           )
-        })),
+        }));
+      },
       deleteBookmark: (id) =>
         set((state) => ({
           bookmarks: (state.bookmarks || []).filter((b) => b.id !== id)

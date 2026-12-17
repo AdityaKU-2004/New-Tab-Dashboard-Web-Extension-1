@@ -6,6 +6,7 @@ import { useDashboardStore } from '../../store/useDashboardStore';
 import { WallpaperCategory, Wallpaper } from '../../types';
 import { Image as ImageIcon, Link, Upload, Check } from 'lucide-react';
 import { AnimatedButton } from '../ui/AnimatedButton';
+import { sanitizeHttpUrl } from '../../utils/url';
 
 export const WallpaperPicker: React.FC = () => {
   const isOpen = useDashboardStore((state) => state.isWallpaperPickerOpen);
@@ -40,7 +41,7 @@ export const WallpaperPicker: React.FC = () => {
 
   const handleApplyCustomUrl = (e: React.FormEvent) => {
     e.preventDefault();
-    const url = customInput.trim();
+    const url = sanitizeHttpUrl(customInput);
     if (!url) return;
 
     const isVideo = url.endsWith('.mp4') || url.endsWith('.webm') || url.includes('video');

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { storageService } from '../../../services/storageService';
 import { useDashboardStore } from '../../../store/useDashboardStore';
+import { normalizeUserHttpUrl, sanitizeHttpUrl } from '../../../utils/url';
 import {
   CheckSquare,
   Square,
@@ -85,10 +86,7 @@ export const GitHubDailyTasks: React.FC<GitHubDailyTasksProps> = ({ selectedDate
     e.preventDefault();
     if (!taskTitle.trim()) return;
 
-    let formattedLink = taskLink.trim();
-    if (formattedLink && !/^https?:\/\//i.test(formattedLink)) {
-      formattedLink = `https://${formattedLink}`;
-    }
+    const formattedLink = normalizeUserHttpUrl(taskLink) || '';
 
     const newTask: DailyTask = {
       id: `task-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
@@ -573,9 +571,9 @@ export const GitHubDailyTasks: React.FC<GitHubDailyTasksProps> = ({ selectedDate
                           {task.date}
                         </span>
 
-                        {task.linkUrl && linkMeta && (
+                        {sanitizeHttpUrl(task.linkUrl) && linkMeta && (
                           <a
-                            href={task.linkUrl}
+                            href={sanitizeHttpUrl(task.linkUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className={`flex items-center gap-1 px-1.5 py-0.5 rounded border ${linkMeta.bgColor} hover:underline font-mono truncate max-w-sm`}
@@ -592,9 +590,9 @@ export const GitHubDailyTasks: React.FC<GitHubDailyTasksProps> = ({ selectedDate
 
                   {/* Right Actions */}
                   <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
-                    {task.linkUrl && (
+                    {sanitizeHttpUrl(task.linkUrl) && (
                       <a
-                        href={task.linkUrl}
+                        href={sanitizeHttpUrl(task.linkUrl)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`px-2.5 py-1 ${badgeClass} hover:border-[#58A6FF] rounded text-[10px] font-bold flex items-center gap-1 transition-colors`}

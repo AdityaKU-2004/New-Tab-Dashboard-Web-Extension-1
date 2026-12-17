@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Bookmark } from '../../types';
 import { useDashboardStore } from '../../store/useDashboardStore';
 import { Globe, Tag, Folder, AlignLeft, Star, Zap, Check, X } from 'lucide-react';
+import { normalizeUserHttpUrl } from '../../utils/url';
 
 interface EditBookmarkModalProps {
   isOpen: boolean;
@@ -61,10 +62,13 @@ export const EditBookmarkModal: React.FC<EditBookmarkModalProps> = ({
     const folder = folders.find((f) => f.id === folderId);
     const categoryName = folder ? folder.name : 'General';
 
+    const safeUrl = normalizeUserHttpUrl(url);
+    if (!safeUrl) return;
+
     if (bookmarkToEdit) {
       updateBookmark(bookmarkToEdit.id, {
         title: title.trim() || url.trim(),
-        url: url.trim().startsWith('http') ? url.trim() : `https://${url.trim()}`,
+        url: safeUrl,
         description: description.trim(),
         folderId: folderId || undefined,
         category: categoryName,
@@ -75,7 +79,7 @@ export const EditBookmarkModal: React.FC<EditBookmarkModalProps> = ({
     } else {
       addBookmark(
         title.trim() || url.trim(),
-        url.trim(),
+        safeUrl,
         categoryName,
         description.trim(),
         parsedTags,

@@ -11,6 +11,7 @@ import {
   Tag as TagIcon,
   Folder as FolderIcon
 } from 'lucide-react';
+import { sanitizeHttpUrl, sanitizeMediaUrl } from '../../utils/url';
 
 interface SmartLinkCardProps {
   bookmark: Bookmark;
@@ -65,15 +66,18 @@ export const SmartLinkCard: React.FC<SmartLinkCardProps> = ({
     recordBookmarkClick(bookmark.id);
   };
 
+  const safeHref = sanitizeHttpUrl(bookmark.url) || '#';
+  const safeIcon = sanitizeMediaUrl(bookmark.icon);
+
   return (
     <div className="group relative bg-[#161B22] border border-[#30363D] hover:border-[#58A6FF]/60 rounded-lg p-3.5 transition-all flex flex-col justify-between gap-3 text-xs font-mono shadow-sm hover:shadow-md">
       {/* Card Header: Icon, Title, Domain, Star & QuickLink Toggles */}
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-8 h-8 rounded bg-[#0D1117] border border-[#30363D] flex items-center justify-center shrink-0 p-1.5">
-            {bookmark.icon && !imgError ? (
+            {safeIcon && !imgError ? (
               <img
-                src={bookmark.icon}
+                src={safeIcon}
                 alt={bookmark.title}
                 onError={() => setImgError(true)}
                 className="w-5 h-5 object-contain"
@@ -86,7 +90,7 @@ export const SmartLinkCard: React.FC<SmartLinkCardProps> = ({
 
           <div className="min-w-0 flex-1">
             <a
-              href={bookmark.url}
+              href={safeHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleOpenLink}
@@ -173,7 +177,7 @@ export const SmartLinkCard: React.FC<SmartLinkCardProps> = ({
         {/* Hover Action Bar */}
         <div className="flex items-center gap-1">
           <a
-            href={bookmark.url}
+            href={safeHref}
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleOpenLink}
